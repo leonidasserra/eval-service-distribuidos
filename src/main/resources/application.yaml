@@ -1,0 +1,24 @@
+server:
+  port: 8082 # Porta interna do serviço (Gateway aponta pra cá)
+
+spring:
+  application:
+    name: servico-avaliacoes
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/eval_db
+    username: postgres
+    password: 1234 # <--- TROQUE PELA SUA SENHA
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Cria/Atualiza tabelas automaticamente
+    show-sql: true # Mostra o SQL no console (bom para debug)
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect		
+app:
+  cors:
+    allowed-origins: "*"    
